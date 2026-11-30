@@ -1,9 +1,19 @@
 name: Build and verify
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   windows:
+    timeout-minutes: 15
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -26,3 +36,17 @@ jobs:
           if ((Get-ItemPropertyValue $run TaskbarDoubleClick) -ne ('"'+$installed+'"')) { throw 'Startup mismatch' }
           $p = Start-Process (Join-Path $dir 'unins000.exe') -ArgumentList '/VERYSILENT /NORESTART' -Wait -PassThru
           if ($p.ExitCode -or (Test-Path $installed)) { throw 'Uninstall failed' }
+          $payload = (Resolve-Path build/TaskbarDoubleClick.exe).Path
+          @($setup, $payload) | ForEach-Object {
+            '{0}  {1}' -f (Get-FileHash $_).Hash.ToLowerInvariant(), (Split-Path $_ -Leaf)
+          } | Set-Content dist/v1.0.0/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: TaskbarDoubleClick-x64
+          path: |
+            dist/v1.0.0/*Setup.exe
+            dist/v1.0.0/SHA256SUMS.txt
+            LICENSE
+            docs/Inno-Setup-License.txt
+          retention-days: 7
+          if-no-files-found: error

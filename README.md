@@ -17,7 +17,7 @@ Double-click a closed pinned application on the Windows taskbar to open it. The 
 ![Taskbar click behavior in the installer](docs/behavior.png)
 
 ## Install and manage
-Private evaluation builds are available to authorized project maintainers. After public release approval, obtain the setup executable and SHA256SUMS.txt from [official releases](https://github.com/TanchiLabs/TaskbarDoubleClick/releases). Run the following in the download folder and compare the full hash with the setup line in SHA256SUMS.txt.
+After public release approval, obtain the setup executable and SHA256SUMS.txt from [official releases](https://github.com/TanchiLabs/TaskbarDoubleClick/releases). Run the following in the download folder and compare the full hash with the setup line in SHA256SUMS.txt.
 
 ```powershell
 Get-FileHash .\TaskbarDoubleClick-v1.0.0-x64-Setup.exe -Algorithm SHA256
@@ -42,6 +42,6 @@ The resident waits for mouse events and has no tray icon, background network cli
 ## Build
 Install Visual Studio 2022 with Desktop development with C++ and a Windows SDK. Run `build.cmd` from the source checkout. Compile `installer\setup.iss` with Inno Setup 6.7.3. Find the executable in `build\` and the installer in `dist\v1.0.0\`. The installer engine is distributed under the [Inno Setup license](https://jrsoftware.org/files/is/license.txt).
 
-The manual GitHub Actions build uses a hosted Windows runner. Desktop tests in `tests\` move the pointer and interact with Settings and pinned buttons. Run them on an English test desktop with Settings closed and pinned, and with Apple TV pinned next to it for the drag test.
+The automatic push and pull request build uses a hosted Windows runner. Desktop tests in `tests\` move the pointer and interact with Settings and pinned buttons. Run them on an English test desktop with Settings closed and pinned, and with Apple TV pinned next to it for the drag test.
 
-Report ordinary bugs through [GitHub Issues](https://github.com/TanchiLabs/TaskbarDoubleClick/issues). Include Windows build, display language and the button involved. Review screenshots and logs for private information before sharing. The MIT license proposal awaits TanchiLabs approval.
+Report ordinary bugs through [GitHub Issues](https://github.com/TanchiLabs/TaskbarDoubleClick/issues). Include Windows build, display language and the button involved. Review screenshots and logs for private information before sharing. TaskbarDoubleClick is licensed under the [MIT License](LICENSE).

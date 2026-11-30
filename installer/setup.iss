@@ -45,6 +45,8 @@ FinishedLabel=Double-click a closed pinned app to open it. Manage automatic star
 Name: desktopicon; Description: "Create a desktop shortcut"; Flags: unchecked
 Name: startup; Description: "Start automatically with Windows (manage afterward in Settings or Task Manager)"
 [Files]
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\docs\Inno-Setup-License.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\build\TaskbarDoubleClick.exe"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
 Name: "{group}\TaskbarDoubleClick"; Filename: "{app}\TaskbarDoubleClick.exe"
