@@ -5,6 +5,10 @@
 
 Double-click a closed pinned application on the Windows taskbar to open it. The utility runs in the background and affects only supported application buttons.
 
+**[Download the v1.0.0 x64 installer](https://github.com/TanchiLabs/TaskbarDoubleClick/releases/download/v1.0.0/TaskbarDoubleClick-v1.0.0-x64-Setup.exe)** · [SHA-256 checksums](https://github.com/TanchiLabs/TaskbarDoubleClick/releases/download/v1.0.0/SHA256SUMS.txt)
+
+Verified on English Windows 11 25H2 x64 (build 26200). Windows 10, other Windows 11 versions and non-English configurations remain unverified. The installer is unsigned, so Windows may display a reputation warning.
+
 | Where you click | Result |
 | --- | --- |
 | Closed, recognized pinned application | One click is ignored. Double-click to open. |
@@ -17,7 +21,7 @@ Double-click a closed pinned application on the Windows taskbar to open it. The 
 ![Taskbar click behavior in the installer](docs/behavior.png)
 
 ## Install and manage
-After public release approval, obtain the setup executable and SHA256SUMS.txt from [official releases](https://github.com/TanchiLabs/TaskbarDoubleClick/releases). Run the following in the download folder and compare the full hash with the setup line in SHA256SUMS.txt.
+Download the installer and checksum file above. Run the following in the download folder and compare the full hash with the setup line in SHA256SUMS.txt.
 
 ```powershell
 Get-FileHash .\TaskbarDoubleClick-v1.0.0-x64-Setup.exe -Algorithm SHA256
@@ -32,7 +36,7 @@ Tested on Windows 11 25H2 x64, build 26200, on one English taskbar. Tested close
 
 If one click still opens an application, check Task Manager for the resident process. The utility falls back to native behavior for unrecognized taskbar layouts, slow accessibility responses, swapped buttons and modified clicks. Explorer must expose the expected button class, application ID and English closed-pin label. A matching application ID alone cannot distinguish a running window. Windows 10 or a localized installation may pass all clicks through.
 
-The installer recognizes the original legacy binary by hash and retains its files. After removing the package, you can launch the original executable in `%LOCALAPPDATA%\TaskbarDoubleClick`. See the verification report for the migration rollback procedure.
+The installer recognizes the original legacy binary by hash and retains its files. After removing the package, you can launch the original executable in `%LOCALAPPDATA%\TaskbarDoubleClick`.
 
 ## Resources and privacy
 On the tested desktop, a 10-second idle sample of the installed build used 0 ms of CPU, 0.60 MiB of private working set and 5.50 MiB of total working set. The temporary accessibility helper separately reached 14.86 MiB of resident memory in a sampled interaction. Its request wait times out after three idle seconds. Measurements vary with Windows and session state.
