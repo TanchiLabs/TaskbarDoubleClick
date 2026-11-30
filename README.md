@@ -45,3 +45,5 @@ Install Visual Studio 2022 with Desktop development with C++ and a Windows SDK. 
 The automatic push and pull request build uses a hosted Windows runner. Desktop tests in `tests\` move the pointer and interact with Settings and pinned buttons. Run them on an English test desktop with Settings closed and pinned, and with Apple TV pinned next to it for the drag test.
 
 Report ordinary bugs through [GitHub Issues](https://github.com/TanchiLabs/TaskbarDoubleClick/issues). Include Windows build, display language and the button involved. Review screenshots and logs for private information before sharing. TaskbarDoubleClick is licensed under the [MIT License](LICENSE).
+
+On the tested 25H2 desktop, the resident recovered after Explorer restarted. Closed and running buttons both exposed ScrollItem and an empty UI Automation ItemStatus. The helper retains the English closed-pin check until a language-independent running-state signal is verified.
