@@ -1,0 +1,28 @@
+name: Build and verify
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: .\build.cmd
+      - name: Compile installer and verify its lifecycle
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $compiler installer\setup.iss
+          if ($LASTEXITCODE) { throw 'Installer compilation failed' }
+          $setup = (Get-Item dist/v1.0.0/*Setup.exe).FullName
+          $dir = Join-Path $env:LOCALAPPDATA 'TanchiLabs\TaskbarDoubleClick'
+          $p = Start-Process $setup -ArgumentList '/VERYSILENT /NORESTART /SUPPRESSMSGBOXES' -Wait -PassThru
+          if ($p.ExitCode) { throw "Setup failed ($($p.ExitCode))" }
+          $installed = Join-Path $dir 'TaskbarDoubleClick.exe'
+          if ((Get-FileHash $installed).Hash -ne (Get-FileHash build/TaskbarDoubleClick.exe).Hash) { throw 'Payload mismatch' }
+          $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+          if ((Get-ItemPropertyValue $run TaskbarDoubleClick) -ne ('"'+$installed+'"')) { throw 'Startup mismatch' }
+          $p = Start-Process (Join-Path $dir 'unins000.exe') -ArgumentList '/VERYSILENT /NORESTART' -Wait -PassThru
+          if ($p.ExitCode -or (Test-Path $installed)) { throw 'Uninstall failed' }

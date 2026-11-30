@@ -1,0 +1,8 @@
+/build/
+/dist/
+*.obj
+*.exe
+/.vs/
+/TaskbarDoubleClick.cpp
+/Test-*.ps1
+/Uninstall.cmd
